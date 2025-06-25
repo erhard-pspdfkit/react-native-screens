@@ -140,7 +140,6 @@ class ScreenStackFragment : ScreenFragment, ScreenStackFragmentWrapper {
     }
 
     override fun onPrepareOptionsMenu(menu: Menu) {
-        updateToolbarMenu(menu)
         childFragmentManager.fragments.forEach { fragment ->
             fragment?.onPrepareOptionsMenu(menu)
         }
