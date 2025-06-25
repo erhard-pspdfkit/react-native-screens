@@ -395,13 +395,11 @@ class ScreenStackFragment :
     }
 
     override fun onPrepareOptionsMenu(menu: Menu) {
-        // If the screen is a transparent modal with hidden header we don't want to update the toolbar
-        // menu because it may erase the menu of the previous screen (which is still visible in these
-        // circumstances). See here: https://github.com/software-mansion/react-native-screens/issues/2271
-        if (!screen.isTranslucent() || screen.headerConfig?.isHeaderHidden == false) {
-            updateToolbarMenu(menu)
+        updateToolbarMenu(menu)
+        childFragmentManager.fragments.forEach { fragment ->
+            fragment?.onPrepareOptionsMenu(menu)
         }
-        return super.onPrepareOptionsMenu(menu)
+        super.onPrepareOptionsMenu(menu)
     }
 
     override fun onCreateOptionsMenu(
@@ -409,7 +407,10 @@ class ScreenStackFragment :
         inflater: MenuInflater,
     ) {
         updateToolbarMenu(menu)
-        return super.onCreateOptionsMenu(menu, inflater)
+        childFragmentManager.fragments.forEach { fragment ->
+            fragment?.onCreateOptionsMenu(menu, inflater)
+        }
+        super.onCreateOptionsMenu(menu, inflater)
     }
 
     private fun shouldShowSearchBar(): Boolean {
