@@ -141,12 +141,18 @@ class ScreenStackFragment : ScreenFragment, ScreenStackFragmentWrapper {
 
     override fun onPrepareOptionsMenu(menu: Menu) {
         updateToolbarMenu(menu)
-        return super.onPrepareOptionsMenu(menu)
+        childFragmentManager.fragments.forEach { fragment ->
+            fragment?.onPrepareOptionsMenu(menu)
+        }
+        super.onPrepareOptionsMenu(menu)
     }
 
     override fun onCreateOptionsMenu(menu: Menu, inflater: MenuInflater) {
         updateToolbarMenu(menu)
-        return super.onCreateOptionsMenu(menu, inflater)
+        childFragmentManager.fragments.forEach { fragment ->
+            fragment?.onCreateOptionsMenu(menu, inflater)
+        }
+        super.onCreateOptionsMenu(menu, inflater)
     }
 
     private fun shouldShowSearchBar(): Boolean {
