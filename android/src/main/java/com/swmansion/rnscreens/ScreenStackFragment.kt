@@ -169,8 +169,8 @@ class ScreenStackFragment : ScreenFragment, ScreenStackFragmentWrapper {
     }
 
     private fun updateToolbarMenu(menu: Menu) {
-        menu.clear()
         if (shouldShowSearchBar()) {
+            menu.clear()
             val currentContext = context
             if (searchView == null && currentContext != null) {
                 val newSearchView = CustomSearchView(currentContext, this)
